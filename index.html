@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Completo CompTIA Security+ - Estude Antes do Quiz</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-dark: #020617;
+      --text: #e5e7eb;
+      --accent: #38bdf8;
+      --accent-light: #7dd3fc;
+      --card-bg: #1e293b;
+      --success: #10b981;
+      --error: #ef4444;
+      --info: #f59e0b;
+      --warm: #fbbf24;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 80px;
+    }
+
+    header {
+      background: var(--bg-dark);
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .welcome {
+      background: rgba(56, 189, 248, 0.1);
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 12px;
+      display: inline-block;
+      font-size: 1.1rem;
+    }
+
+    nav {
+      background: var(--bg-dark);
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    nav a {
+      color: var(--text);
+      margin-right: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      background: rgba(30, 41, 59, 0.7);
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    section {
+      padding: 40px 20px;
+      border-bottom: 1px solid var(--card-bg);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      color: var(--accent);
+      margin: 25px 0 20px;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+    }
+
+    h2:before {
+      content: "🎓";
+      margin-right: 10px;
+    }
+
+    h3 {
+      color: var(--accent-light);
+      margin: 20px 0 12px;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+    }
+
+    h3:before {
+      content: "💡";
+      margin-right: 10px;
+    }
+
+    h4 {
+      color: var(--warm);
+      margin: 15px 0 10px;
+      font-size: 1.2rem;
+    }
+
+    p {
+      margin-bottom: 15px;
+      font-size: 1.05rem;
+    }
+
+    ul, ol {
+      margin-left: 30px;
+      margin-bottom: 15px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    pre {
+      background: var(--bg-dark);
+      padding: 20px;
+      border-radius: 12px;
+      overflow-x: auto;
+      margin: 25px 0;
+      border-left: 4px solid var(--accent);
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 12px;
+      margin: 30px 0;
+      border: 1px solid #334155;
+    }
+
+    .quiz, .ctf, .flashcard, .exercise {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 12px;
+      margin: 30px 0;
+      border-left: 4px solid var(--accent);
+    }
+
+    .quiz input, .ctf input, .exercise input {
+      margin: 10px 0;
+      padding: 12px;
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: white;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: var(--accent);
+      color: #020617;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: background 0.3s;
+      font-size: 1.1rem;
+    }
+
+    button:hover {
+      background: var(--accent-light);
+    }
+
+    .resultado {
+      margin-top: 20px;
+      font-weight: bold;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+    }
+
+    .success { 
+      color: var(--success); 
+      background: rgba(16, 185, 129, 0.15); 
+      border-left: 4px solid var(--success);
+    }
+    
+    .error { 
+      color: var(--error); 
+      background: rgba(239, 68, 68, 0.15); 
+      border-left: 4px solid var(--error);
+    }
+    
+    .dica { 
+      background: rgba(245, 158, 11, 0.15); 
+      color: var(--info); 
+      padding: 15px; 
+      border-radius: 8px; 
+      margin-top: 15px;
+      font-style: italic;
+      border-left: 4px solid var(--info);
+    }
+
+    .analogia {
+      background: rgba(251, 191, 36, 0.15);
+      padding: 20px;
+      border-radius: 12px;
+      margin: 25px 0;
+      border-left: 4px solid var(--warm);
+      font-style: italic;
+    }
+
+    .analogia h4 {
+      color: var(--warm);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .analogia h4:before {
+      content: "🌱";
+      margin-right: 10px;
+    }
+
+    .erro-comum {
+      background: rgba(239, 68, 68, 0.1);
+      padding: 20px;
+      border-radius: 12px;
+      margin: 25px 0;
+      border-left: 4px solid var(--error);
+    }
+
+    .erro-comum h4 {
+      color: var(--error);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .erro-comum h4:before {
+      content: "⚠️";
+      margin-right: 10px;
+    }
+
+    .encorajamento {
+      background: rgba(16, 185, 129, 0.1);
+      padding: 20px;
+      border-radius: 12px;
+      margin: 25px 0;
+      border-left: 4px solid var(--success);
+      text-align: center;
+      font-style: italic;
+    }
+
+    .progress-bar {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 15px;
+      font-size: 1.1rem;
+    }
+
+    .stat {
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .stat.correct { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+    .stat.incorrect { background: rgba(239, 68, 68, 0.2); color: var(--error); }
+    .stat.total { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
+
+    footer {
+      background: var(--bg-dark);
+      padding: 25px;
+      text-align: center;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.5rem; }
+      h3 { font-size: 1.2rem; }
+      .welcome { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Guia Completo CompTIA Security+</h1>
+  <p>Estude este material completo antes de responder às 500 questões</p>
+  <div class="welcome">Bem-vinda! Este guia tem tudo que você precisa para dominar a Security+.</div>
+</header>
+
+<nav id="mainNav">
+  <a href="#intro">Introdução</a>
+  <a href="#dom1">Domínio 1</a>
+  <a href="#dom2">Domínio 2</a>
+  <a href="#dom3">Domínio 3</a>
+  <a href="#dom4">Domínio 4</a>
+  <a href="#dom5">Domínio 5</a>
+  <a href="#dicas">Dicas Finais</a>
+</nav>
+
+<!-- INTRODUÇÃO COMPLETA -->
+<section id="intro">
+  <h2>Introdução: Por Que Este Guia é Essencial</h2>
+  
+  <div class="encorajamento">
+    <p><b>Você está prestes a embarcar na jornada mais importante da sua carreira em cibersegurança.</b> A CompTIA Security+ não é apenas uma certificação — é a porta de entrada para oportunidades globais, salários competitivos e um campo em constante crescimento.</p>
+  </div>
+  
+  <h3>O Que Você Vai Aprender Neste Guia</h3>
+  <p>Este não é um guia tradicional com definições secas. É uma <b>experiência de aprendizado imersiva</b> que vai:</p>
+  <ul>
+    <li>Explicar cada conceito usando analogias do seu cotidiano</li>
+    <li>Mostrar exatamente como pensam os profissionais de segurança</li>
+    <li>Revelar os erros mais comuns que candidatos cometem (e como evitá-los)</li>
+    <li>Fornecer exemplos reais de ataques e defesas</li>
+    <li>Conectar todos os conceitos em uma visão unificada de segurança</li>
+    <li>Prepará-lo especificamente para o estilo de questões da CompTIA</li>
+  </ul>
+  
+  <h3>Como Estudar Este Guia</h3>
+  <p>Este guia foi projetado para ser estudado em <b>várias sessões</b>, não de uma vez só. Recomendo:</p>
+  <ol>
+    <li><b>Dia 1-2:</b> Leia a introdução e o Domínio 1 (Conceitos Gerais)</li>
+    <li><b>Dia 3-4:</b> Estude o Domínio 2 (Ameaças e Vulnerabilidades)</li>
+    <li><b>Dia 5-6:</b> Domínio 3 (Arquitetura de Segurança)</li>
+    <li><b>Dia 7-8:</b> Domínio 4 (Operações de Segurança)</li>
+    <li><b>Dia 9-10:</b> Domínio 5 (Gestão de Programas)</li>
+    <li><b>Dia 11-14:</b> Revisão completa e preparação para o quiz</li>
+  </ol>
+  
+  <p><b>Não tenha pressa.</b> A profundidade deste guia garantirá que você entenda os conceitos, não apenas memorize respostas.</p>
+  
+  <div class="card">
+    <h4>📊 Informações Oficiais da Prova SY0-701</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr><td style="padding: 8px; border-bottom: 1px solid #334155;"><b>Número de questões</b></td><td style="padding: 8px; border-bottom: 1px solid #334155;">Máximo de 90</td></tr>
+      <tr><td style="padding: 8px; border-bottom: 1px solid #334155;"><b>Tempo de prova</b></td><td style="padding: 8px; border-bottom: 1px solid #334155;">90 minutos</td></tr>
+      <tr><td style="padding: 8px; border-bottom: 1px solid #334155;"><b>Pontuação mínima</b></td><td style="padding: 8px; border-bottom: 1px solid #334155;">750/900</td></tr>
+      <tr><td style="padding: 8px; border-bottom: 1px solid #334155;"><b>Validade da certificação</b></td><td style="padding: 8px; border-bottom: 1px solid #334155;">3 anos</td></tr>
+      <tr><td style="padding: 8px;"><b>Tipo de questões</b></td><td style="padding: 8px;">Múltipla escolha, arrastar e soltar, PBQs (Performance-Based Questions)</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- DOMÍNIO 1 COMPLETO -->
+<section id="dom1">
+  <h2>Domínio 1: Conceitos Gerais de Segurança (12% da prova)</h2>
+  
+  <div class="encorajamento">
+    <p><b>Este é o alicerce de toda a cibersegurança.</b> Se você não entender profundamente os conceitos deste domínio, os demais parecerão confusos. Dedique tempo extra aqui!</p>
+  </div>
+  
+  <h3>Os Três Pilares da Segurança: CIA</h3>
+  
+  <div class="analogia">
+    <h4>🌱 Analogia do Cofre Bancário</h4>
+    <p>Imagine um cofre bancário com seus pertences mais valiosos:</p>
+    <ul>
+      <li><b>Confidencialidade</b> = Apenas você tem a chave do cofre (acesso restrito)</li>
+      <li><b>Integridade</b> = Ninguém pode alterar ou substituir seus itens dentro do cofre</li>
+      <li><b>Disponibilidade</b> = Você pode acessar seu cofre quando precisar (não está trancado permanentemente)</li>
+    </ul>
+    <p><b>Lições para segurança:</b> Todo sistema deve equilibrar esses três pilares. Fortalecer um demais pode enfraquecer outro.</p>
+  </div>
+  
+  <h4>Confidencialidade</h4>
+  <p>Garante que informações sejam acessíveis apenas a pessoas autorizadas.</p>
+  <ul>
+    <li><b>Técnicas:</b> Criptografia, controle de acesso, autenticação forte</li>
+    <li><b>Exemplo real:</b> Dados médicos protegidos por senha e criptografia</li>
+    <li><b>Violação:</b> Vazamento de dados de clientes (como no caso da Equifax)</li>
+  </ul>
+  
+  <h4>Integridade</h4>
+  <p>Garante que dados não sejam modificados indevidamente.</p>
+  <ul>
+    <li><b>Técnicas:</b> Hashes (SHA-256), assinaturas digitais, checksums</li>
+    <li><b>Exemplo real:</b> Verificação de integridade de arquivos baixados</li>
+    <li><b>Violação:</b> Alteração maliciosa de registros financeiros</li>
+  </ul>
+  
+  <h4>Disponibilidade</h4>
+  <p>Garante que sistemas e dados estejam acessíveis quando necessários.</p>
+  <ul>
+    <li><b>Técnicas:</b> Redundância, backups, balanceamento de carga</li>
+    <li><b>Exemplo real:</b> Servidores em nuvem com failover automático</li>
+    <li><b>Violação:</b> Ataque DDoS que derruba um site de e-commerce</li>
+  </ul>
+  
+  <h3>Controles de Segurança</h3>
+  
+  <div class="card">
+    <h4>🛡️ Tipos de Controles</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background:#334155;">
+        <th>Tipo</th>
+        <th>Objetivo</th>
+        <th>Exemplos</th>
+      </tr>
+      <tr>
+        <td><b>Preventivos</b></td>
+        <td>Evitar incidentes</td>
+        <td>Firewalls, políticas de senha, treinamento</td>
+      </tr>
+      <tr>
+        <td><b>Detectivos</b></td>
+        <td>Identificar incidentes após ocorrerem</td>
+        <td>IDS, logs, monitoramento</td>
+      </tr>
+      <tr>
+        <td><b>Corretivos</b></td>
+        <td>Remediar incidentes</td>
+        <td>Backups, patches, planos de recuperação</td>
+      </tr>
+      <tr>
+        <td><b>Compensatórios</b></td>
+        <td>Alternativas quando controles primários falham</td>
+        <td>Autenticação por biometria quando senha é esquecida</td>
+      </tr>
+    </table>
+  </div>
+  
+  <h3>Criptografia Básica</h3>
+  
+  <div class="analogia">
+    <h4>🌱 Analogia das Cartas Secretas</h4>
+    <p>Imagine que você quer enviar uma carta secreta para um amigo:</p>
+    <ul>
+      <li><b>Criptografia Simétrica:</b> Vocês combinam uma senha secreta (chave) para cifrar e decifrar. Rápido, mas arriscado se a chave for descoberta.</li>
+      <li><b>Criptografia Assimétrica:</b> Seu amigo te dá uma caixa com cadeado aberto (chave pública). Você coloca a carta e fecha. Só ele tem a chave para abrir (chave privada). Mais seguro, mas mais lento.</li>
+    </ul>
+  </div>
+  
+  <div class="card">
+    <h4>🔐 Algoritmos Comuns</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background:#334155;">
+        <th>Tipo</th>
+        <th>Algoritmo</th>
+        <th>Uso Comum</th>
+      </tr>
+      <tr>
+        <td><b>Simétrico</b></td>
+        <td>AES, DES, 3DES</td>
+        <td>Criptografia de arquivos, discos, comunicação</td>
+      </tr>
+      <tr>
+        <td><b>Assimétrico</b></td>
+        <td>RSA, ECC, Diffie-Hellman</td>
+        <td>SSL/TLS, assinaturas digitais, troca de chaves</td>
+      </tr>
+      <tr>
+        <td><b>Hash</b></td>
+        <td>SHA-256, MD5 (evitar)</td>
+        <td>Verificação de integridade, senhas (com salt)</td>
+      </tr>
+    </table>
+  </div>
+  
+  <div class="erro-comum">
+    <h4>⚠️ Erro Comum: Confundir Criptografia com Codificação</h4>
+    <p><b>Codificação</b> (ex: Base64) = Transforma dados para transmissão (não é segura)<br>
+    <b>Criptografia</b> = Transforma dados para proteger (requer chave para decifrar)</p>
+    <p><b>Exemplo:</b> Base64 não protege senhas — qualquer um pode decodificar!</p>
+  </div>
+  
+  <h3>Princípios de Segurança Adicionais</h3>
+  <ul>
+    <li><b>Menor Privilégio:</b> Dê apenas o acesso necessário para realizar a tarefa</li>
+    <li><b>Defesa em Profundidade:</b> Múltiplas camadas de segurança (como cebola)</li>
+    <li><b>Não Repúdio:</b> Garantia de que alguém não pode negar uma ação (assinaturas digitais)</li>
+    <li><b>Separation of Duties:</b> Dividir responsabilidades críticas entre várias pessoas</li>
+  </ul>
+</section>
+
+<!-- DOMÍNIO 2 COMPLETO -->
+<section id="dom2">
+  <h2>Domínio 2: Ameaças, Vulnerabilidades e Mitigação (22% da prova)</h2>
+  
+  <div class="encorajamento">
+    <p><b>Este é o domínio mais pesado da prova (22%) e o mais prático.</b> Entender ameaças reais é crucial para implementar defesas eficazes.</p>
+  </div>
+  
+  <h3>Tipos de Malware</h3>
+  
+  <div class="card">
+    <h4>🦠 Malware Comum</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background:#334155;">
+        <th>Tipo</th>
+        <th>Comportamento</th>
+        <th>Exemplo Real</th>
+      </tr>
+      <tr>
+        <td><b>Vírus</b></td>
+        <td>Anexa-se a arquivos legítimos e se replica</td>
+        <td>ILOVEYOU (2000)</td>
+      </tr>
+      <tr>
+        <td><b>Worm</b></td>
+        <td>Auto-replicante via rede, sem necessidade de arquivo hospedeiro</td>
+        <td>WannaCry (2017)</td>
+      </tr>
+      <tr>
+        <td><b>Ransomware</b></td>
+        <td>Criptografa arquivos e exige resgate</td>
+        <td>LockBit, REvil</td>
+      </tr>
+      <tr>
+        <td><b>Spyware</b></td>
+        <td>Espiona atividades do usuário (keystrokes, senhas)</td>
+        <td>DarkComet</td>
+      </tr>
+      <tr>
+        <td><b>Rootkit</b></td>
+        <td>Esconde processos maliciosos do sistema operacional</td>
+        <td>Alureon</td>
+      </tr>
+      <tr>
+        <td><b>Trojan</b></td>
+        <td>Disfarça-se como software legítimo</td>
+        <td>Zeus (banco)</td>
+      </tr>
+    </table>
+  </div>
+  
+  <h3>Vetores de Ataque</h3>
+  
+  <div class="analogia">
+    <h4>🌱 Analogia da Casa com Múltiplas Entradas</h4>
+    <p>Sua casa (sistema) tem várias entradas que podem ser exploradas:</p>
+    <ul>
+      <li><b>Porta da frente (Web):</b> Ataques XSS, SQL Injection</li>
+      <li><b>Janelas (Email):</b> Phishing, malware em anexos</li>
+      <li><b>Portão dos fundos (Wi-Fi):</b> Ataques MITM em redes públicas</li>
+      <li><b>Canos (APIs):</b> Exploração de endpoints mal configurados</li>
+    </ul>
+    <p><b>Lições:</b> Proteja todas as entradas, não apenas as óbvias!</p>
+  </div>
+  
+  <div class="card">
+    <h4>🎯 Ataques Comuns</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background:#334155;">
+        <th>Ataque</th>
+        <th>Descrição</th>
+        <th>Mitigação</th>
+      </tr>
+      <tr>
+        <td><b>Phishing</b></td>
+        <td>Engenharia social via email para roubar credenciais</td>
+        <td>Treinamento, filtragem de email, MFA</td>
+      </tr>
+      <tr>
+        <td><b>DoS/DDoS</b></td>
+        <td>Satura recursos do sistema com tráfego excessivo</td>
+        <td>CDN, rate limiting, mitigação em nuvem</td>
+      </tr>
+      <tr>
+        <td><b>MITM</b></td>
+        <td>Intercepta comunicação entre duas partes</td>
+        <td>HTTPS, certificados válidos, WPA3</td>
+      </tr>
+      <tr>
+        <td><b>SQL Injection</b></td>
+        <td>Insere código SQL malicioso em campos de entrada</td>
+        <td>Prepared statements, validação de entrada</td>
+      </tr>
+      <tr>
+        <td><b>XSS</b></td>
+        <td>Executa scripts maliciosos no navegador da vítima</td>
+        <td>Sanitização de entrada, CSP, HttpOnly cookies</td>
+      </tr>
+      <tr>
+        <td><b>Zero-Day</b></td>
+        <td>Explora vulnerabilidades desconhecidas pelo fornecedor</td>
+        <td>Segmentação, EDR, atualizações rápidas</td>
+      </tr>
+    </table>
+  </div>
+  
+  <h3>Análise de Risco</h3>
+  
+  <div class="card">
+    <h4>📊 Abordagens de Análise de Risco</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background:#334155;">
+        <th>Tipo</th>
+        <th>Características</th>
+        <th>Quando Usar</th>
+      </tr>
+      <tr>
+        <td><b>Qualitativa</b></td>
+        <td>Usa escalas descritivas (Alto/Médio/Baixo)</td>
+        <td>Quando dados quantitativos são escassos</td>
+      </tr>
+      <tr>
+        <td><b>Quantitativa</b></td>
+        <td>Usa valores monetários ($$$)</td>
+        <td>Para justificar investimentos em segurança</td>
+      </tr>
+      <tr>
+        <td><b>Semi-quantitativa</b></td>
+        <td>Combina ambos (ex: matriz probabilidade x impacto)</td>
+        <td>Maioria dos cenários práticos</td>
+      </tr>
+    </table>
+  </div>
+  
+  <h4>Fórmula Básica de Risco Quantitativo</h4>
+  <pre>Risco = Probabilidade de Ocorrência × Impacto Financeiro</pre>
+  
+  <p><b>Exemplo:</b> Vulnerabilidade com 10% de chance de exploração e impacto de $100.000<br>
+  Risco = 0.10 × $100.000 = $10.000</p>
+  
+  <div class="erro-comum">
+    <h4>⚠️ Erro Comum: Ignorar Risco Residual</h4>
+    <p>Mesmo após implementar controles, sempre resta algum risco. Esse é o <b>risco residual</b>.<br>
+    <b>Solução:</b> Documente o risco residual e obtenha aceitação formal da gerência.</p>
+  </div>
+</section>
+
+<!-- DOMÍNIO 3 COMPLETO -->
+<section id="dom3">
+  <h2>Domínio 3: Arquitetura de Segurança (18% da prova)</h2>
+  
+  <div class="encorajamento">
+    <p><b>Arquitetura de segurança é como projetar uma fortaleza digital.</b> Você precisa entender como construir sistemas que sejam seguros desde o início, não apenas adicionar segurança depois.</p>
+  </div>
+  
+  <h3>Redes Seguras</h3>
+  
+  <div class="analogia">
+    <h4>🌱 Analogia do Castelo Medieval</h4>
+    <p>Um castelo medieval tinha múltiplas camadas de defesa:</p>
+    <ul>
+      <li><b>Fosso (Firewall):</b> Primeira linha de defesa</li>
+      <li><b>Ponte levadiça (ACLs):</b> Controla quem entra</li>
+      <li><b>Muralhas internas (VLANs):</b> Segmenta áreas críticas</li>
+      <li><b>Guardas (IDS/IPS):</b> Monitoram atividades suspeitas</li>
+    </ul>
+    <p><b>Lições modernas:</b> Defesa em profundidade ainda é a melhor estratégia!</p>
+  </div>
+  
+  <div class="card">
+    <h4>🏰 Componentes de Rede Segura</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background:#334155;">
+        <th>Componente</th>
+        <th>Função</th>
+        <th>Exemplo</th>
+      </tr>
+      <tr>
+        <td><b>Firewall</b></td>
+        <td>Filtra tráfego com base em regras</td>
+        <td>pfSense, Cisco ASA</td>
+      </tr>
+      <tr>
+        <td><b>NGFW</b></td>
+        <td>Firewall de próxima geração com inspeção profunda</td>
+        <td>Palo Alto, Fortinet</td>
+      </tr>
+      <tr>
+        <td><b>VLAN</b></td>
+        <td>Segmenta redes logicamente</td>
+        <td>Rede de convidados vs rede corporativa</td>
+      </tr>
+      <tr>
+        <td><b>DMZ</b></td>
+        <td>Zona desmilitarizada para servidores públicos</td>
+        <td>Web server acessível externamente</td>
+      </tr>
+      <tr>
+        <td><b>Proxy</b></td>
+        <td>Intermediário entre usuários e internet</td>
+        <td>Squid, Blue Coat</td>
+      </tr>
+    </table>
+  </div>
+  
+  <h3>Segurança em Nuvem</h3>
+  
+  <div class="card">
+    <h4>☁️ Modelos de Serviço em Nuvem</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background:#334155;">
+        <th>Modelo</th>
+        <th>O que o provedor gerencia</th>
+        <th>O que o cliente gerencia</th>
+      </tr>
+      <tr>
+        <td><b>IaaS</b><br>(Infraestrutura)</td>
+        <td>Hardware, rede, virtualização</td>
+        <td>SO, apps, dados, configurações</td>
+      </tr>
+      <tr>
+        <td><b>PaaS</b><br>(Plataforma)</td>
+        <td>Hardware, rede, SO, middleware</td>
+        <td>Apps, dados, configurações</td>
+      </tr>
+      <tr>
+        <td><b>SaaS</b><br>(Software)</td>
+        <td>Tudo (hardware ao app)</td>
+        <td>Apenas dados e configurações de usuário</td>
+      </tr>
+    </table>
+  </div>
+  
+  <h4>Shared Responsibility Model</h4>
+  <p>O modelo de responsabilidade compartilhada define quem é responsável pelo quê na nuvem:</p>
+  <ul>
+    <li><b>AWS/Azure/GCP:</b> Responsáveis pela segurança <b>da</b> nuvem</li>
+    <li><b>Você:</b> Responsável pela segurança <b>na</b> nuvem</li>
+  </ul>
+  
+  <div class="erro-comum">
+    <h4>⚠️ Erro Comum: Assumir que a nuvem é automaticamente segura</h4>
+    <p>Muitos clientes acham que "a nuvem é segura por padrão".<br>
+    <b>Realidade:</b> Configurações incorretas (buckets S3 públicos) causam a maioria dos vazamentos em nuvem.<br>
+    <b>Solução:</b> Use ferramentas como AWS Security Hub, Azure Security Center.</p>
+  </div>
+  
+  <h3>Segurança de Dispositivos</h3>
+  
+  <div class="card">
+    <h4>📱 Dispositivos Especiais</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background:#334155;">
+        <th>Tipo</th>
+        <th>Riscos</th>
+        <th>Mitigação</th>
+      </tr>
+      <tr>
+        <td><b>IoT</b></td>
+        <td>Firmware não atualizável, senhas padrão</td>
+        <td>Segmentação de rede, inventário, atualizações</td>
+      </tr>
+      <tr>
+        <td><b>OT</b><br>(Operational Tech)</td>
+        <td>Sistemas legados, disponibilidade crítica</td>
+        <td>Air gaps, monitoring especializado</td>
+      </tr>
+      <tr>
+        <td><b>BYOD</b></td>
+        <td>Dispositivos pessoais com dados corporativos</td>
+        <td>MDM, containerização, políticas claras</td>
+      </tr>
+      <tr>
+        <td><b>Mobile</b></td>
+        <td>Perda/roubo, apps maliciosos</td>
+        <td>MAM, MDM, app vetting</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- DOMÍNIO 4 COMPLETO -->
+<section id="dom4">
+  <h2>Domínio 4: Operações de Segurança (28% da prova)</h2>
+  
+  <div class="encorajamento">
+    <p><b>Este é o maior domínio da prova (28%) e o mais operacional.</b> Aqui você aprenderá como monitorar, detectar e responder a incidentes em tempo real.</p>
+  </div>
+  
+  <h3>Monitoramento e Detecção</h3>
+  
+  <div class="analogia">
+    <h4>🌱 Analogia do Centro de Controle da NASA</h4>
+    <p>Imagine o centro de controle da NASA durante um lançamento:</p>
+    <ul>
+      <li><b>Sensores (logs):</b> Coletam dados de todos os sistemas</li>
+      <li><b>Telas de monitoramento (SIEM):</b> Centralizam e correlacionam alertas</li>
+      <li><b>Engenheiros (analistas):</b> Interpretam anomalias e tomam decisões</li>
+    </ul>
+    <p><b>Em segurança:</b> SIEM é seu centro de controle para detecção de ameaças!</p>
+  </div>
+  
+  <div class="card">
+    <h4>🔍 Ferramentas de Monitoramento</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background:#334155;">
+        <th>Ferramenta</th>
+        <th>Função</th>
+        <th>Exemplo</th>
+      </tr>
+      <tr>
+        <td><b>SIEM</b></td>
+        <td>Centraliza e correlaciona logs</td>
+        <td>Splunk, QRadar, ELK Stack</td>
+      </tr>
+      <tr>
+        <td><b>IDS</b></td>
+        <td>Detecta intrusões (passivo)</td>
+        <td>Snort, Suricata</td>
+      </tr>
+      <tr>
+        <td><b>IPS</b></td>
+        <td>Detecta e bloqueia intrusões (ativo)</td>
+        <td>Snort em modo IPS</td>
+      </tr>
+      <tr>
+        <td><b>EDR</b></td>
+        <td>Monitoramento endpoint avançado</td>
+        <td>CrowdStrike, SentinelOne</td>
+      </tr>
+      <tr>
+        <td><b>Honeypot</b></td>
+        <td>Isca para atrair atacantes</td>
+        <td>Modern Honey Network</td>
+      </tr>
+    </table>
+  </div>
+  
+  <h3>Resposta a Incidentes</h3>
+  
+  <div class="card">
+    <h4>🚨 Plano de Resposta a Incidentes (IRP)</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background:#334155;">
+        <th>Fase</th>
+        <th>Atividades</th>
+        <th>Ferramentas</th>
+      </tr>
+      <tr>
+        <td><b>Preparação</b></td>
+        <td>Planos, treinamento, ferramentas</td>
+        <td>IR playbooks, tabletop exercises</td>
+      </tr>
+      <tr>
+        <td><b>Identificação</b></td>
+        <td>Detecção, análise, escopo</td>
+        <td>SIEM, EDR, logs</td>
+      </tr>
+      <tr>
+        <td><b>Contenção</b></td>
+        <td>Isolar sistemas afetados</td>
+        <td>Firewall rules, disable accounts</td>
+      </tr>
+      <tr>
+        <td><b>Eradicação</b></td>
+        <td>Remover ameaça, limpar sistemas</td>
+        <td>Antivirus, reimagem</td>
+      </tr>
+      <tr>
+        <td><b>Recuperação</b></td>
+        <td>Restaurar serviços, validar</td>
+        <td>Backups, testes</td>
+      </tr>
+      <tr>
+        <td><b>Lições Aprendidas</b></td>
+        <td>Documentar, melhorar processos</td>
+        <td>Post-mortem reports</td>
+      </tr>
+    </table>
+  </div>
+  
+  <h3>Hardening e Configuração Segura</h3>
+  
+  <div class="card">
+    <h4>🛡️ Práticas de Hardening</h4>
+    <ul>
+      <li><b>Remover serviços desnecessários:</b> Menos superfície de ataque</li>
+      <li><b>Atualizar sistemas:</b> Patch management contínuo</li>
+      <li><b>Configuração segura:</b> Seguir benchmarks (CIS, NIST)</li>
+      <li><b>Princípio do menor privilégio:</b> Contas com permissões mínimas</li>
+      <li><b>Logging adequado:</b> Registros suficientes para investigação</li>
+    </ul>
+  </div>
+  
+  <div class="erro-comum">
+    <h4>⚠️ Erro Comum: Ignorar a fase de "Lições Aprendidas"</h4>
+    <p>Muitas organizações focam apenas na contenção e erradicação, mas esquecem de documentar o que aconteceu.<br>
+    <b>Consequência:</b> O mesmo incidente se repete!<br>
+    <b>Solução:</b> Sempre realize reuniões de post-mortem e atualize seus planos.</p>
+  </div>
+</section>
+
+<!-- DOMÍNIO 5 COMPLETO -->
+<section id="dom5">
+  <h2>Domínio 5: Gestão de Programas de Segurança (20% da prova)</h2>
+  
+  <div class="encorajamento">
+    <p><b>Gestão de segurança é a arte de transformar tecnologia em estratégia de negócio.</b> Aqui você aprenderá a criar programas de segurança que se alinhem aos objetivos da organização.</p>
+  </div>
+  
+  <h3>Políticas, Procedimentos e Padrões</h3>
+  
+  <div class="card">
+    <h4>📜 Hierarquia de Documentos de Segurança</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background:#334155;">
+        <th>Nível</th>
+        <th>Características</th>
+        <th>Exemplo</th>
+      </tr>
+      <tr>
+        <td><b>Políticas</b></td>
+        <td>Alto nível, mandatório, aprovado pela alta gestão</td>
+        <td>Política de Senha, Política de Acesso</td>
+      </tr>
+      <tr>
+        <td><b>Padrões</b></td>
+        <td>Requisitos técnicos específicos</td>
+        <td>Padrão AES-256 para criptografia</td>
+      </tr>
+      <tr>
+        <td><b>Procedimentos</b></td>
+        <td>Passo a passo para implementar</td>
+        <td>Procedimento de resposta a incidentes</td>
+      </tr>
+      <tr>
+        <td><b>Diretrizes</b></td>
+        <td>Recomendações não obrigatórias</td>
+        <td>Diretrizes para uso de mídias sociais</td>
+      </tr>
+    </table>
+  </div>
+  
+  <h3>Conformidade e Regulamentação</h3>
+  
+  <div class="card">
+    <h4>⚖️ Principais Regulamentações</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background:#334155;">
+        <th>Regulamentação</th>
+        <th>Setor</th>
+        <th>Requisitos Principais</th>
+      </tr>
+      <tr>
+        <td><b>GDPR</b></td>
+        <td>UE - Dados Pessoais</td>
+        <td>Consentimento, direito ao esquecimento, notificação de breach em 72h</td>
+      </tr>
+      <tr>
+        <td><b>HIPAA</b></td>
+        <td>EUA - Saúde</td>
+        <td>Proteção de informações de saúde, Business Associate Agreements</td>
+      </tr>
+      <tr>
+        <td><b>PCI-DSS</b></td>
+        <td>Cartões de Crédito</td>
+        <td>Rede segmentada, testes de penetração, auditoria anual</td>
+      </tr>
+      <tr>
+        <td><b>SOX</b></td>
+        <td>EUA - Financeiro</td>
+        <td>Controles internos, auditoria de TI, integridade de dados financeiros</td>
+      </tr>
+      <tr>
+        <td><b>LGPD</b></td>
+        <td>Brasil - Dados Pessoais</td>
+        <td>Base legal para tratamento, ANPD, direitos do titular</td>
+      </tr>
+    </table>
+  </div>
+  
+  <h3>Treinamento e Conscientização</h3>
+  
+  <div class="analogia">
+    <h4>🌱 Analogia da Equipe de Futebol</h4>
+    <p>Uma equipe de futebol precisa de:</p>
+    <ul>
+      <li><b>Treinamento técnico:</b> Habilidades individuais (para TI)</li>
+      <li><b>Conscientização tática:</b> Entender o jogo (para todos os funcionários)</li>
+      <li><b>Simulações:</b> Treinos de situações reais (phishing tests)</li>
+    </ul>
+    <p><b>Em segurança:</b> Treinamento técnico para especialistas, conscientização para todos!</p>
+  </div>
+  
+  <div class="card">
+    <h4>🎯 Tipos de Programas</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background:#334155;">
+        <th>Tipo</th>
+        <th>Público-Alvo</th>
+        <th>Conteúdo</th>
+      </tr>
+      <tr>
+        <td><b>Treinamento Técnico</b></td>
+        <td>Equipe de segurança, TI</td>
+        <td>Ferramentas, técnicas, certificações</td>
+      </tr>
+      <tr>
+        <td><b>Conscientização</b></td>
+        <td>Todos os funcionários</td>
+        <td>Phishing, senhas, relato de incidentes</td>
+      </tr>
+      <tr>
+        <td><b>Educação Executiva</b></td>
+        <td>Alta gestão</td>
+        <td>Risco, compliance, investimento em segurança</td>
+      </tr>
+    </table>
+  </div>
+  
+  <h3>Governança e Frameworks</h3>
+  
+  <div class="card">
+    <h4>🏛️ Frameworks de Segurança</h4>
+    <table style="width:100%; border-collapse: collapse; margin: 15px 0;">
+      <tr style="background:#334155;">
+        <th>Framework</th>
+        <th>Origem</th>
+        <th>Características</th>
+      </tr>
+      <tr>
+        <td><b>NIST CSF</b></td>
+        <td>EUA - Governo</td>
+        <td>Identify, Protect, Detect, Respond, Recover</td>
+      </tr>
+      <tr>
+        <td><b>ISO 27001</b></td>
+        <td>Internacional</td>
+        <td>SGSI, PDCA, certificação internacional</td>
+      </tr>
+      <tr>
+        <td><b>COBIT</b></td>
+        <td>ISACA</td>
+        <td>Governança de TI, alinhamento com negócio</td>
+      </tr>
+      <tr>
+        <td><b>CIS Controls</b></td>
+        <td>Center for Internet Security</td>
+        <td>20 controles críticos, priorizados por eficácia</td>
+      </tr>
+    </table>
+  </div>
+  
+  <div class="erro-comum">
+    <h4>⚠️ Erro Comum: Criar políticas que ninguém segue</h4>
+    <p>Políticas muito restritivas ou desconectadas da realidade operacional são ignoradas.<br>
+    <b>Solução:</b> Envolva os usuários finais na criação, faça treinamentos regulares e revise periodicamente.</p>
+  </div>
+</section>
+
+<!-- DICAS FINAIS -->
+<section id="dicas">
+  <h2>Dicas Finais para a Prova</h2>
+  
+  <div class="encorajamento">
+    <p><b>Você está quase lá!</b> Com este guia completo, você tem todo o conhecimento necessário para passar na CompTIA Security+. Agora é hora de aplicar estratégias inteligentes na prova.</p>
+  </div>
+  
+  <h3>Estratégias de Resposta</h3>
+  <ul>
+    <li><b>Leia a pergunta inteira:</b> Muitas questões têm palavras-chave como "MELHOR", "PRIMEIRO", "MAIS SEGURO"</li>
+    <li><b>Use o método de eliminação:</b> Elimine opções claramente erradas primeiro</li>
+    <li><b>Pense como um gerente:</b> A CompTIA valoriza soluções que consideram custo, eficácia e alinhamento com negócio</li>
+    <li><b>Não fique preso:</b> Marque para revisão e continue. Volte depois com mente fresca</li>
+  </ul>
+  
+  <h3>Recursos Gratuitos para Estudo Final</h3>
+  <ul>
+    <li><b>Professor Messer:</b> Vídeos completos da SY0-701 no YouTube</li>
+    <li><b>Dion Training:</b> Curso gratuito no YouTube com simulados</li>
+    <li><b>ExamCompass:</b> Questões gratuitas estilo CompTIA</li>
+    <li><b>NIST Cybersecurity Framework:</b> Documentação oficial gratuita</li>
+    <li><b>Cybrary:</b> Cursos gratuitos de cibersegurança</li>
+  </ul>
+  
+  <div class="encorajamento">
+    <p><b>Lembre-se:</b> A CompTIA Security+ não testa memorização — testa sua capacidade de aplicar conceitos em cenários reais. Você já tem essa habilidade!</p>
+  </div>
+</section>
+
+<footer>
+  <p>Guia Completo CompTIA Security+ - Estude Antes do Quiz</p>
+  <p>Este guia contém todo o conhecimento necessário para dominar a certificação SY0-701</p>
+  <p style="margin-top: 10px; font-style: italic;">"A melhor segurança é aquela que você nem percebe que está lá." — Bruce Schneier</p>
+</footer>
+
+<script>
+  // Script para navegação suave
+  document.querySelectorAll('nav a').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      const targetElement = document.querySelector(targetId);
+      targetElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
+
+
